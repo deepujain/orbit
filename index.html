@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit: playful skins for any web page</title>
 <meta name="description" content="Aura glass, Crayon paper and chalkboard, Whiskers, a cat that lives on your page. One attribute to turn on. Record films a narrated tour in any of them.">
-<script>(function(){try{var s=localStorage.getItem("orbit");if(["aura","crayon","whiskers","sketchbook"].indexOf(s)>-1)document.documentElement.setAttribute("data-orbit",s);if(localStorage.getItem("orbit-dark")==="1")document.documentElement.classList.add("dark");}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("orbit");if(["aura","crayon","whiskers","sketchbook","nebula"].indexOf(s)>-1)document.documentElement.setAttribute("data-orbit",s);if(localStorage.getItem("orbit-dark")==="1")document.documentElement.classList.add("dark");}catch(e){}})();</script>
 <link rel="stylesheet" href="./themes/aura.css">
 <link rel="stylesheet" href="./themes/crayon.css">
 <link rel="stylesheet" href="./themes/whiskers.css">
 <link rel="stylesheet" href="./themes/sketchbook.css">
+<link rel="stylesheet" href="./themes/nebula.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat+Brush&amp;family=Kalam:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="./themes/record.css">
 <style>
@@ -58,6 +59,7 @@
     <button data-button="outline" data-skin="crayon">Crayon</button>
     <button data-button="outline" data-skin="whiskers">Whiskers</button>
     <button data-button="outline" data-skin="sketchbook">Sketchbook</button>
+    <button data-button="outline" data-skin="nebula">Nebula</button>
     <button data-button="ghost" id="dark">Dark mode</button>
   </div>
 
@@ -108,6 +110,11 @@ setTheme("whiskers");</pre>
         <span class="sb-ticks" aria-hidden="true"></span>
       </figure>
     </section>
+    <section data-card>
+      <h2>Nebula</h2>
+      <p>Ice-blue glass by day, deep-space navy by night, panels lit by violet and blue glows, and big numbers drawn thin.</p>
+      <div class="stat" data-stat>340</div>
+    </section>
   </div>
 </main>
 <nav class="bar" data-orbit-floor><a href="#">Home</a><a href="#">Cards</a><a href="https://github.com/deepujain/orbit">GitHub</a></nav>
@@ -123,6 +130,7 @@ setTheme("whiskers");</pre>
       { heading: "Crayon", say: "Crayon is ruled paper by day and a chalkboard by night." },
       { heading: "Whiskers", say: "Whiskers is a cat that lives on your page." },
       { heading: "Sketchbook", say: "Sketchbook is ink and cream paper, with big yellow letters behind hand-drawn people." },
+      { heading: "Nebula", say: "Nebula is ice-blue glass by day and deep space by night, with a rail of glowing icons." },
       { heading: "Record", say: "And Record films a tour like this one in any skin, with captions and a voice." },
     ],
   };

@@ -1,6 +1,6 @@
 # Orbit
 
-Playful skins, motion and charts for any web page, and a recorder that films a narrated tour of it. Turn a skin on with a single attribute, and your page becomes soft glass, crayon paper, a zine sketchbook or the home of a cat. Record is an action rather than a skin, so it films the page in whichever skin is on.
+Playful skins, motion and charts for any web page, and a recorder that films a narrated tour of it. Turn a skin on with a single attribute, and your page becomes soft glass, crayon paper, a zine sketchbook, ice-blue and deep-space nebula glass or the home of a cat. Record is an action rather than a skin, so it films the page in whichever skin is on.
 
 Orbit was called playskin. Choices saved under the old name move to the new one the first time a page loads.
 
@@ -10,6 +10,7 @@ Orbit was called playskin. Choices saved under the old name move to the new one 
 | **Crayon** | Cream ruled paper by day, a green chalkboard in a wooden frame by night. Hand-drawn borders, handwriting headings, and doodles behind the page: bunting, drifting clouds, a rainbow and a slow snail. |
 | **Whiskers** | A cat that lives in the whole window. It hops between your cards under real physics, rolls round buttons like wheels, chases a ball of yarn, naps, gets hungry and asks to be fed. Tap it for a trick; double-tap for its trick panel. |
 | **Sketchbook** | Cream paper and black ink with mustard and cobalt, like an illustrated zine. Brush-script titles with a yellow swash, handwritten captions, ink-outlined cards with a flat sticker shadow, and posters where hand-drawn people stand in front of huge yellow letters. Night is a navy page where the posters stay paper. It also works on one wrapper element, so a single section of a page can wear it. |
+| **Nebula** | Frosted ice-blue glass by day, deep-space navy by night, lit by violet and electric-blue glows. Panels sit a little above the page and catch a glow in their corner, fields are pressed in, page titles get a blue-to-violet wash, the nav is an indigo capsule rail of glowing icons with the current one on a lifted square, and big numbers are drawn thin in electric blue. |
 
 Every skin follows light and dark mode (a `dark` class on `<html>`), respect `prefers-reduced-motion`, and step aside in forced-colors mode.
 
@@ -89,6 +90,7 @@ import "orbit/aura.css";
 import "orbit/crayon.css";
 import "orbit/whiskers.css";
 import "orbit/sketchbook.css";
+import "orbit/nebula.css";
 import { setTheme } from "orbit";
 
 setTheme("crayon");
@@ -108,6 +110,7 @@ export function SkinPicker() {
       <option value="crayon">Crayon</option>
       <option value="whiskers">Whiskers</option>
       <option value="sketchbook">Sketchbook</option>
+      <option value="nebula">Nebula</option>
     </select>
   );
 }
@@ -151,11 +154,12 @@ A few markers let a skin restyle specific parts:
 |---|---|
 | `data-card` | Cards: glass in Aura, hand-drawn in Crayon, ink-outlined stickers in Sketchbook, platforms for the cat |
 | `data-card-title` | Card titles |
+| `data-stat` | A big headline number: drawn thin in electric blue in Nebula |
 | `data-button="default"`, `"outline"`, `"secondary"`, `"ghost"`, `"destructive"`, `"link"` | Buttons and their variants |
 | `data-topbar` | The top bar: frosted glass in Aura; a rainbow edge and bunting in Crayon |
 | `data-brand` | Your logo link, where Crayon's paper plane takes off |
 | `data-wordmark` | Your name in the top bar: tight in Aura; each letter its own crayon colour in Crayon |
-| `data-nav` | A row of nav links; mark the current one with `aria-current="page"`. Each icon gets its own colour and the current one a pill in Aura; hand-written and circled in Crayon |
+| `data-nav` | A row of nav links; mark the current one with `aria-current="page"`. Each icon gets its own colour and the current one a pill in Aura; hand-written and circled in Crayon; an indigo capsule rail of glowing icons in Nebula |
 | `data-theme-toggle` | Your light and dark button; Crayon swaps its face for a sun and a moon |
 | `data-orbit-floor` | An element whose top edge is the cat's floor, such as a bottom tab bar |
 | `data-orbit-ignore` | Anything the cat should never walk on |
@@ -174,7 +178,7 @@ Keeps the attribute on `<html>` in step with the chosen skin and runs each skin'
 
 | Option | Default | Meaning |
 |---|---|---|
-| `themes` | `["aura", "crayon", "whiskers", "sketchbook"]` | Skins that may be turned on |
+| `themes` | `["aura", "crayon", "whiskers", "sketchbook", "nebula"]` | Skins that may be turned on |
 | `storageKey` | `"orbit"` | `localStorage` key for the visitor's choice; `null` to not save it |
 | `attribute` | `"data-orbit"` | Attribute set on the root element |
 | `root` | `document.documentElement` | Element that carries the attribute |
